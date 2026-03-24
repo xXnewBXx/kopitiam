@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kopitiam Baru — Bukit Mertajam</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Karla:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1c1008;
+  --paper: #f7f0e3;
+  --aged: #ede3d0;
+  --coffee: #6b3a2a;
+  --espresso: #3d1f12;
+  --gold: #c49a2a;
+  --rust: #b84c2b;
+  --steam: #d4c5a9;
+  --white: #fdf8f0;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Karla', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+}
+body::before {
+  content:'';
+  position:fixed;
+  inset:0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+  pointer-events:none;
+  z-index:999;
+  opacity:0.7;
+}
+
+/* ── NAV ── */
+nav {
+  position:fixed; top:0; width:100%;
+  z-index:50;
+  background: var(--espresso);
+  padding: 0 40px;
+  height: 56px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom: 2px solid var(--gold);
+}
+.nav-logo {
+  font-family:'Libre Baskerville', serif;
+  font-size:17px;
+  color: var(--paper);
+  letter-spacing:1px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.nav-logo .dot {
+  width:7px; height:7px;
+  background:var(--gold);
+  border-radius:50%;
+  display:inline-block;
+}
+.nav-right {
+  display:flex;
+  align-items:center;
+  gap:24px;
+}
+.nav-links {
+  display:flex;
+  gap:28px;
+  list-style:none;
+}
+.nav-links a {
+  text-decoration:none;
+  color: var(--steam);
+  font-size:12px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  transition:color 0.2s;
+}
+.nav-links a:hover { color:var(--gold); }
+
+/* LANGUAGE SWITCHER */
+.lang-switcher {
+  display:flex;
+  gap:2px;
+  background: rgba(0,0,0,0.25);
+  border: 1px solid rgba(196,154,42,0.2);
+  border-radius:3px;
+  padding:2px;
+}
+.lang-btn {
+  background:none;
+  border:none;
+  color: rgba(212,197,169,0.55);
+  font-family:'Karla', sans-serif;
+  font-size:11px;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  padding:5px 9px;
+  border-radius:2px;
+  cursor:pointer;
+  transition:all 0.2s;
+  font-weight:500;
+}
+.lang-btn.active {
+  background: var(--gold);
+  color: var(--espresso);
+}
+.lang-btn:hover:not(.active) {
+  color: var(--gold);
+}
+
+.nav-toggle {
+  display:none;
+  background:none;
+  border:none;
+  cursor:pointer;
+  flex-direction:column;
+  gap:5px;
+  padding:4px;
+}
+.nav-toggle span {
+  display:block;
+  width:22px; height:2px;
+  background:var(--paper);
+  border-radius:2px;
+}
+
+/* ── HERO ── */
+.hero {
+  min-height:100vh;
+  padding-top:56px;
+  display:flex;
+  flex-direction:column;
+  position:relative;
+  overflow:hidden;
+  background: var(--espresso);
+}
+.hero::before {
+  content:'';
+  position:absolute;
+  inset:0;
+  background-image: radial-gradient(circle, rgba(196,154,42,0.12) 1px, transparent 1px);
+  background-size: 20px 20px;
+  pointer-events:none;
+}
+.hero-inner {
+  flex:1;
+  display:grid;
+  grid-template-columns: 1fr 420px;
+  align-items:center;
+  max-width:1100px;
+  margin:0 auto;
+  padding: 60px 40px;
+  width:100%;
+}
+.hero-content { position:relative; z-index:2; }
+.hero-stamp {
+  display:inline-block;
+  border: 2px solid var(--gold);
+  color: var(--gold);
+  font-size:10px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  padding: 5px 14px;
+  margin-bottom:28px;
+}
+.hero-stamp::before, .hero-stamp::after { content:'✦'; margin:0 8px; opacity:0.6; }
+h1.hero-title {
+  font-family:'Libre Baskerville', serif;
+  font-size: clamp(44px, 6vw, 80px);
+  color: var(--paper);
+  line-height:1.05;
+  margin-bottom:24px;
+  letter-spacing:-1px;
+}
+h1.hero-title .script {
+  display:block;
+  color: var(--gold);
+  font-style:italic;
+  font-size:0.75em;
+}
+.hero-divider {
+  display:flex; align-items:center; gap:12px; margin-bottom:24px;
+}
+.hero-divider::before,.hero-divider::after {
+  content:''; flex:1; height:1px; background:rgba(196,154,42,0.3);
+}
+.hero-divider span { color:var(--gold); font-size:14px; }
+.hero-desc {
+  font-size:16px; line-height:1.9;
+  color:rgba(247,240,227,0.65);
+  max-width:460px; margin-bottom:40px;
+}
+.hero-actions { display:flex; gap:16px; flex-wrap:wrap; }
+.btn-gold {
+  background:var(--gold); color:var(--espresso);
+  padding:13px 30px;
+  font-family:'Karla', sans-serif; font-weight:500;
+  font-size:13px; letter-spacing:1.5px; text-transform:uppercase;
+  text-decoration:none; border-radius:2px;
+  transition:all 0.2s; border:2px solid var(--gold);
+}
+.btn-gold:hover { background:transparent; color:var(--gold); }
+.btn-outline {
+  border:2px solid rgba(247,240,227,0.3);
+  color:rgba(247,240,227,0.7);
+  padding:13px 30px;
+  font-family:'Karla', sans-serif;
+  font-size:13px; letter-spacing:1.5px; text-transform:uppercase;
+  text-decoration:none; border-radius:2px; transition:all 0.2s;
+}
+.btn-outline:hover { border-color:var(--gold); color:var(--gold); }
+.hero-badge-wrap {
+  display:flex; align-items:center; justify-content:center;
+  position:relative; z-index:2;
+}
+.vintage-badge { width:320px; height:320px; }
+.hero-stats {
+  background:rgba(0,0,0,0.3);
+  border-top:1px solid rgba(196,154,42,0.2);
+  padding:20px 40px;
+  display:flex; justify-content:center; gap:60px;
+}
+.stat-item { text-align:center; }
+.stat-num {
+  font-family:'Libre Baskerville', serif;
+  font-size:28px; color:var(--gold); line-height:1;
+}
+.stat-label {
+  font-size:11px; letter-spacing:2px; text-transform:uppercase;
+  color:rgba(247,240,227,0.45); margin-top:4px;
+}
+
+/* ── MENU ── */
+.menu-section { background:var(--white); padding:70px 40px 80px; }
+.section-head { text-align:center; margin-bottom:52px; }
+.section-eyebrow {
+  font-size:11px; letter-spacing:4px; text-transform:uppercase;
+  color:var(--rust); margin-bottom:12px;
+}
+.section-title {
+  font-family:'Libre Baskerville', serif;
+  font-size:clamp(28px,4vw,42px); color:var(--espresso); line-height:1.2;
+}
+.section-title em { font-style:italic; color:var(--coffee); }
+.section-rule {
+  display:flex; align-items:center; gap:14px;
+  justify-content:center; margin-top:18px;
+  color:var(--gold); font-size:13px; letter-spacing:6px;
+}
+.section-rule::before,.section-rule::after {
+  content:''; width:60px; height:1px; background:var(--gold); opacity:0.4;
+}
+.menu-tabs {
+  display:flex; justify-content:center; gap:4px; margin-bottom:40px; flex-wrap:wrap;
+}
+.tab-btn {
+  background:none; border:1px solid var(--steam); color:var(--coffee);
+  padding:8px 20px; font-family:'Karla', sans-serif;
+  font-size:12px; letter-spacing:2px; text-transform:uppercase;
+  cursor:pointer; border-radius:2px; transition:all 0.2s;
+}
+.tab-btn.active,.tab-btn:hover {
+  background:var(--espresso); border-color:var(--espresso); color:var(--gold);
+}
+.menu-panel { display:none; }
+.menu-panel.active { display:block; }
+.menu-grid {
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+  gap:2px; background:var(--aged);
+}
+.menu-item {
+  background:var(--white); padding:28px 28px 24px;
+  display:flex; gap:18px; align-items:flex-start;
+  transition:background 0.2s; position:relative; overflow:hidden;
+}
+.menu-item::after {
+  content:''; position:absolute; left:0; top:0; bottom:0; width:3px;
+  background:var(--gold); transform:scaleY(0); transform-origin:bottom; transition:transform 0.25s;
+}
+.menu-item:hover { background:#fffdf5; }
+.menu-item:hover::after { transform:scaleY(1); }
+.menu-icon {
+  font-size:28px; line-height:1; flex-shrink:0;
+  width:44px; height:44px; background:var(--aged);
+  border-radius:50%; display:flex; align-items:center; justify-content:center;
+}
+.menu-info { flex:1; }
+.menu-name {
+  font-family:'Libre Baskerville', serif;
+  font-size:16px; color:var(--espresso); margin-bottom:5px;
+}
+.menu-desc { font-size:13px; line-height:1.7; color:#7a6350; margin-bottom:10px; }
+.menu-footer { display:flex; align-items:center; justify-content:space-between; }
+.menu-price { font-family:'Libre Baskerville', serif; font-size:18px; color:var(--coffee); }
+.menu-tag {
+  font-size:10px; letter-spacing:1px; text-transform:uppercase;
+  background:var(--aged); color:var(--coffee); padding:3px 8px; border-radius:2px;
+}
+.menu-tag.popular { background:rgba(184,76,43,0.1); color:var(--rust); }
+
+/* ── INFO ── */
+.info-section {
+  background:var(--espresso);
+  padding:70px 40px;
+  display:grid; grid-template-columns:1fr 1fr; gap:60px;
+  max-width:1100px; margin:0 auto;
+}
+.info-block h3 {
+  font-family:'Libre Baskerville', serif;
+  font-size:26px; color:var(--paper); margin-bottom:28px;
+  padding-bottom:14px; border-bottom:1px solid rgba(196,154,42,0.25);
+  display:flex; align-items:center; gap:10px;
+}
+.info-block h3 .icon { color:var(--gold); font-size:20px; }
+.hours-list { list-style:none; }
+.hours-list li {
+  display:flex; justify-content:space-between;
+  padding:10px 0; border-bottom:1px solid rgba(196,154,42,0.1);
+  font-size:14px; color:rgba(247,240,227,0.55);
+}
+.hours-list li .day { color:rgba(247,240,227,0.8); }
+.hours-list li.today .day,.hours-list li.today .time { color:var(--gold); }
+.hours-list li.closed .time { color:var(--rust); }
+.contact-list { display:flex; flex-direction:column; gap:18px; }
+.contact-item { display:flex; gap:14px; align-items:flex-start; }
+.c-icon {
+  width:38px; height:38px;
+  background:rgba(196,154,42,0.12); border:1px solid rgba(196,154,42,0.2);
+  border-radius:3px; display:flex; align-items:center; justify-content:center;
+  font-size:16px; flex-shrink:0;
+}
+.c-label {
+  font-size:10px; letter-spacing:2px; text-transform:uppercase;
+  color:rgba(196,154,42,0.6); margin-bottom:4px;
+}
+.c-value { font-size:15px; color:rgba(247,240,227,0.85); line-height:1.5; }
+.wa-btn {
+  display:inline-flex; align-items:center; gap:8px;
+  background:#25d366; color:white; padding:11px 22px;
+  border-radius:3px; text-decoration:none;
+  font-size:13px; font-weight:500; margin-top:20px;
+  transition:all 0.2s; letter-spacing:0.5px;
+}
+.wa-btn:hover { filter:brightness(1.1); transform:translateY(-1px); }
+
+/* ── FOOTER ── */
+footer {
+  background:var(--ink); padding:30px 40px;
+  text-align:center; border-top:2px solid var(--espresso);
+}
+.footer-logo {
+  font-family:'Libre Baskerville', serif;
+  font-size:20px; color:var(--gold); margin-bottom:8px; font-style:italic;
+}
+.footer-sub { font-size:12px; color:rgba(247,240,227,0.3); letter-spacing:1px; }
+.footer-sub a { color:rgba(196,154,42,0.6); text-decoration:none; }
+.footer-sub a:hover { color:var(--gold); }
+
+/* ── MOBILE ── */
+@media (max-width:768px) {
+  nav { padding:0 16px; }
+  .nav-links { display:none; }
+  .nav-links.open {
+    display:flex; flex-direction:column;
+    position:fixed; top:56px; left:0; right:0;
+    background:var(--espresso); padding:20px;
+    gap:0; border-bottom:2px solid var(--gold); z-index:49;
+  }
+  .nav-links.open li { border-bottom:1px solid rgba(196,154,42,0.15); }
+  .nav-links.open a { display:block; padding:14px 0; font-size:13px; }
+  .nav-toggle { display:flex; }
+  .lang-btn { padding:5px 7px; font-size:10px; }
+
+  .hero-inner { grid-template-columns:1fr; padding:40px 24px 20px; text-align:center; }
+  .hero-badge-wrap { display:none; }
+  .hero-desc { margin:0 auto 32px; }
+  .hero-actions { justify-content:center; }
+  .hero-stats { gap:24px; padding:20px 16px; flex-wrap:wrap; }
+  .stat-num { font-size:22px; }
+
+  .menu-section { padding:50px 20px 60px; }
+  .menu-grid { grid-template-columns:1fr; }
+
+  .info-section { grid-template-columns:1fr; gap:40px; padding:50px 24px; }
+  footer { padding:24px 20px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo"><span class="dot"></span>Kopitiam Baru</div>
+  <div class="nav-right">
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#menu" data-i18n="nav_menu">Menu</a></li>
+      <li><a href="#info" data-i18n="nav_location">Lokasi</a></li>
+      <li><a href="#info" data-i18n="nav_hours">Waktu</a></li>
+      <li><a href="#info" data-i18n="nav_contact">Hubungi</a></li>
+    </ul>
+    <div class="lang-switcher">
+      <button class="lang-btn active" onclick="setLang('ms',this)">BM</button>
+      <button class="lang-btn" onclick="setLang('zh',this)">中文</button>
+      <button class="lang-btn" onclick="setLang('en',this)">EN</button>
+    </div>
+    <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-stamp" data-i18n="stamp">✦ Est. 2008 · Bukit Mertajam ✦</div>
+      <h1 class="hero-title">
+        Kopitiam
+        <span class="script" data-i18n="hero_sub">Rasa Lama, Hati Hangat</span>
+      </h1>
+      <div class="hero-divider"><span>✦</span></div>
+      <p class="hero-desc" data-i18n="hero_desc">
+        Tempat sarapan pagi kegemaran penduduk Bukit Mertajam sejak 2008. Kopi tarik pekat, roti bakar kaya, dan nasi lemak yang tak pernah mengecewakan.
+      </p>
+      <div class="hero-actions">
+        <a href="#menu" class="btn-gold" data-i18n="hero_cta1">Lihat Menu</a>
+        <a href="#info" class="btn-outline" data-i18n="hero_cta2">Jumpa Kami</a>
+      </div>
+    </div>
+    <div class="hero-badge-wrap">
+      <svg class="vintage-badge" viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="160" cy="160" r="148" fill="none" stroke="#c49a2a" stroke-width="1.5" stroke-dasharray="4 6" opacity="0.4"/>
+        <circle cx="160" cy="160" r="138" fill="none" stroke="#c49a2a" stroke-width="0.5" opacity="0.25"/>
+        <circle cx="160" cy="160" r="125" fill="rgba(61,31,18,0.6)"/>
+        <circle cx="160" cy="160" r="120" fill="none" stroke="#c49a2a" stroke-width="1" opacity="0.35"/>
+        <rect x="110" y="155" width="100" height="70" rx="8" fill="none" stroke="#c49a2a" stroke-width="2.5" opacity="0.8"/>
+        <path d="M210 172 C228 172 236 180 236 190 C236 200 228 208 210 208" fill="none" stroke="#c49a2a" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>
+        <ellipse cx="160" cy="228" rx="65" ry="8" fill="none" stroke="#c49a2a" stroke-width="2" opacity="0.6"/>
+        <path d="M138 148 C138 135 148 128 148 115" fill="none" stroke="#c49a2a" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+        <path d="M160 145 C160 132 170 125 170 112" fill="none" stroke="#c49a2a" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+        <path d="M182 148 C182 135 192 128 192 115" fill="none" stroke="#c49a2a" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+        <path id="arcTop" d="M 52 160 A 108 108 0 0 1 268 160" fill="none"/>
+        <text font-family="Libre Baskerville,serif" font-size="13" fill="#c49a2a" opacity="0.85" letter-spacing="3">
+          <textPath href="#arcTop" startOffset="10%">KOPITIAM BARU · PENANG</textPath>
+        </text>
+        <path id="arcBot" d="M 60 175 A 100 100 0 0 0 260 175" fill="none"/>
+        <text font-family="Karla,sans-serif" font-size="10" fill="#c49a2a" opacity="0.55" letter-spacing="4">
+          <textPath href="#arcBot" startOffset="12%">EST. 2008 · BUKIT MERTAJAM</textPath>
+        </text>
+        <text x="130" y="108" fill="#c49a2a" font-size="14" opacity="0.4">✦</text>
+        <text x="176" y="108" fill="#c49a2a" font-size="14" opacity="0.4">✦</text>
+      </svg>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num">17</div>
+      <div class="stat-label" data-i18n="stat1">Tahun Berkhidmat</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">6</div>
+      <div class="stat-label" data-i18n="stat2">Hari Seminggu</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">12+</div>
+      <div class="stat-label" data-i18n="stat3">Item Menu</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">6:30</div>
+      <div class="stat-label" data-i18n="stat4">Buka Pagi</div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="section-head">
+    <div class="section-eyebrow" data-i18n="menu_eyebrow">— Menu Kami —</div>
+    <h2 class="section-title" data-i18n="menu_title">Pilihan <em>Sarapan & Minum</em></h2>
+    <div class="section-rule">✦ ✦ ✦</div>
+  </div>
+  <div class="menu-tabs">
+    <button class="tab-btn active" onclick="switchTab('minuman',this)" data-i18n="tab1">Minuman</button>
+    <button class="tab-btn" onclick="switchTab('makanan',this)" data-i18n="tab2">Makanan</button>
+    <button class="tab-btn" onclick="switchTab('set',this)" data-i18n="tab3">Set Sarapan</button>
+  </div>
+
+  <!-- DRINKS -->
+  <div class="menu-panel active" id="tab-minuman">
+    <div class="menu-grid">
+      <div class="menu-item">
+        <div class="menu-icon">☕</div>
+        <div class="menu-info">
+          <div class="menu-name" data-i18n="d1_name">Kopi Tarik</div>
+          <div class="menu-desc" data-i18n="d1_desc">Kopi pekat dengan susu pekat manis, ditarik sempurna dengan buih lembut.</div>
+          <div class="menu-footer"><div class="menu-price">RM 2.50</div><span class="menu-tag popular" data-i18n="tag_top">Terlaris</span></div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-icon">🧋</div>
+        <div class="menu-info">
+          <div class="menu-name" data-i18n="d2_name">Teh Tarik</div>
+          <div class="menu-desc" data-i18n="d2_desc">Teh pekat manis dengan susu pekat, ditarik berkali-kali hingga berbuih.</div>
+          <div class="menu-footer"><div class="menu-price">RM 2.50</div><span class="menu-tag popular" data-i18n="tag_top">Terlaris</span></div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-icon">🧊</div>
+        <div class="menu-info">
+          <div class="menu-name" data-i18n="d3_name">Kopi / Teh Ais</div>
+          <div class="menu-desc" data-i18n="d3_desc">Versi ais sejuk, sesuai untuk cuaca panas Penang sepanjang hari.</div>
+          <div class="menu-footer"><div class="menu-price">RM 3.00</div><span class="menu-tag" data-i18n="tag_cold">Sejuk</span></div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-icon">🥛</div>
+        <div class="menu-info">
+          <div class="menu-name" data-i18n="d4_name">Milo Tarik</div>
+          <div class="menu-desc" data-i18n="d4_desc">Milo pekat panas dengan susu pekat manis, ditarik hingga berbuih tebal.</div>
+          <div class="menu-footer"><div class="menu-price">RM 3.00</div><span class="menu-tag" data-i18n="tag_hot">Panas</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOD -->
+  <div class="menu-panel" id="tab-makanan">
+    <div class="menu-grid">
+      <div class="menu-item">
+        <div class="menu-icon">🍞</div>
+        <div class="menu-info">
+          <div class="menu-name" data-i18n="f1_name">Roti Bakar Kaya</div>
+          <div class="menu-desc" data-i18n="f1_desc">Roti putih bakar rangup dengan selai kaya homemade dan mentega nipis.</div>
+          <div class="menu-footer"><div class="menu-price">RM 3.00</div><span class="menu-tag popular" data-i18n="tag_top">Terlaris</span></div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-icon">🥚</div>
+        <div class="menu-info">
+          <div class="menu-name" data-i18n="f2_name">Telur Separuh Masak</div>
+          <div class="menu-desc" data-i18n="f2_desc">Dua biji telur kampung separuh masak, kicap dan lada sulah. Klasik Penang.</div>
+          <div class="menu-footer"><div class="menu-price">RM 2.00</div><span class="menu-tag" data-i18n="tag_2pcs">2 biji</span></div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-icon">🍚</div>
+        <div class="menu-info">
+          <div class="menu-name" data-i18n="f3_name">Nasi Lemak</div>
+          <div class="menu-desc" data-i18n="f3_desc">Nasi santan wangi, sambal tumis, telur rebus, ikan bilis goreng, timun segar.</div>
+          <div class="menu-footer"><div class="menu-price">RM 4.00</div><span class="menu-tag popular" data-i18n="tag_top">Terlaris</span></div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-icon">🍜</div>
+        <div class="menu-info">
+          <div class="menu-name" data-i18n="f4_name">Mee Goreng</div>
+          <div class="menu-desc" data-i18n="f4_desc">Mee kuning goreng dengan telur, tauhu, udang dan sos khas — pedas ikut tahap.</div>
+          <div class="menu-footer"><div class="menu-price">RM 6.50</div><span class="menu-tag" data-i18n="tag_spicy">Pedas ★</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SET -->
+  <div class="menu-panel" id="tab-set">
+    <div class="menu-grid">
+      <div class="menu-item">
+        <div class="menu-icon">🌅</div>
+        <div class="menu-info">
+          <div class="menu-name" data-i18n="s1_name">Set Sarapan A</div>
+          <div class="menu-desc" data-i18n="s1_desc">Roti bakar kaya + 2 telur separuh masak + kopi/teh pilihan.</div>
+          <div class="menu-footer"><div class="menu-price">RM 6.50</div><span class="menu-tag popular" data-i18n="tag_value">Jimat</span></div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-icon">⭐</div>
+        <div class="menu-info">
+          <div class="menu-name" data-i18n="s2_name">Set Sarapan B</div>
+          <div class="menu-desc" data-i18n="s2_desc">Nasi lemak + kopi/teh tarik pilihan. Kenyang sehingga tengah hari.</div>
+          <div class="menu-footer"><div class="menu-price">RM 7.00</div><span class="menu-tag popular" data-i18n="tag_value">Jimat</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INFO -->
+<div style="background:var(--espresso)">
+<section class="info-section" id="info">
+  <div class="info-block">
+    <h3><span class="icon">🕐</span><span data-i18n="hours_title">Waktu Operasi</span></h3>
+    <ul class="hours-list">
+      <li><span class="day" data-i18n="day1">Isnin</span><span class="time">6:30 — 14:00</span></li>
+      <li><span class="day" data-i18n="day2">Selasa</span><span class="time">6:30 — 14:00</span></li>
+      <li class="today"><span class="day" data-i18n="day3">Rabu ★</span><span class="time">6:30 — 14:00</span></li>
+      <li><span class="day" data-i18n="day4">Khamis</span><span class="time">6:30 — 14:00</span></li>
+      <li><span class="day" data-i18n="day5">Jumaat</span><span class="time">6:30 — 14:00</span></li>
+      <li><span class="day" data-i18n="day6">Sabtu</span><span class="time">7:00 — 13:00</span></li>
+      <li class="closed"><span class="day" data-i18n="day7">Ahad</span><span class="time" data-i18n="closed">Tutup</span></li>
+    </ul>
+  </div>
+  <div class="info-block">
+    <h3><span class="icon">📍</span><span data-i18n="contact_title">Hubungi Kami</span></h3>
+    <div class="contact-list">
+      <div class="contact-item">
+        <div class="c-icon">📍</div>
+        <div>
+          <div class="c-label" data-i18n="lbl_address">Alamat</div>
+          <div class="c-value">No. 12, Jalan Baru<br>14000 Bukit Mertajam<br>Pulau Pinang</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="c-icon">📞</div>
+        <div>
+          <div class="c-label" data-i18n="lbl_phone">Telefon</div>
+          <div class="c-value">04-530 1234</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="c-icon">💬</div>
+        <div>
+          <div class="c-label">WhatsApp</div>
+          <div class="c-value">012-345 6789</div>
+          <a href="https://wa.me/60123456789" class="wa-btn" target="_blank">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            <span data-i18n="wa_btn">WhatsApp Order</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<footer>
+  <div class="footer-logo">Kopitiam Baru</div>
+  <div class="footer-sub">
+    © 2025 Kopitiam Baru, Bukit Mertajam &nbsp;·&nbsp;
+    <span data-i18n="footer_by">Laman web oleh</span> <a href="#">KaiWeb</a>
+  </div>
+</footer>
+
+<script>
+// ── TRANSLATIONS ──
+const i18n = {
+  ms: {
+    nav_menu:'Menu', nav_location:'Lokasi', nav_hours:'Waktu', nav_contact:'Hubungi',
+    stamp:'✦ Est. 2008 · Bukit Mertajam ✦',
+    hero_sub:'Rasa Lama, Hati Hangat',
+    hero_desc:'Tempat sarapan pagi kegemaran penduduk Bukit Mertajam sejak 2008. Kopi tarik pekat, roti bakar kaya, dan nasi lemak yang tak pernah mengecewakan.',
+    hero_cta1:'Lihat Menu', hero_cta2:'Jumpa Kami',
+    stat1:'Tahun Berkhidmat', stat2:'Hari Seminggu', stat3:'Item Menu', stat4:'Buka Pagi',
+    menu_eyebrow:'— Menu Kami —', menu_title:'Pilihan <em>Sarapan & Minum</em>',
+    tab1:'Minuman', tab2:'Makanan', tab3:'Set Sarapan',
+    tag_top:'Terlaris', tag_cold:'Sejuk', tag_hot:'Panas', tag_2pcs:'2 biji', tag_spicy:'Pedas ★', tag_value:'Jimat',
+    d1_name:'Kopi Tarik', d1_desc:'Kopi pekat dengan susu pekat manis, ditarik sempurna dengan buih lembut.',
+    d2_name:'Teh Tarik', d2_desc:'Teh pekat manis dengan susu pekat, ditarik berkali-kali hingga berbuih.',
+    d3_name:'Kopi / Teh Ais', d3_desc:'Versi ais sejuk, sesuai untuk cuaca panas Penang sepanjang hari.',
+    d4_name:'Milo Tarik', d4_desc:'Milo pekat panas dengan susu pekat manis, ditarik hingga berbuih tebal.',
+    f1_name:'Roti Bakar Kaya', f1_desc:'Roti putih bakar rangup dengan selai kaya homemade dan mentega nipis.',
+    f2_name:'Telur Separuh Masak', f2_desc:'Dua biji telur kampung separuh masak, kicap dan lada sulah. Klasik Penang.',
+    f3_name:'Nasi Lemak', f3_desc:'Nasi santan wangi, sambal tumis, telur rebus, ikan bilis goreng, timun segar.',
+    f4_name:'Mee Goreng', f4_desc:'Mee kuning goreng dengan telur, tauhu, udang dan sos khas — pedas ikut tahap.',
+    s1_name:'Set Sarapan A', s1_desc:'Roti bakar kaya + 2 telur separuh masak + kopi/teh pilihan.',
+    s2_name:'Set Sarapan B', s2_desc:'Nasi lemak + kopi/teh tarik pilihan. Kenyang sehingga tengah hari.',
+    hours_title:'Waktu Operasi', contact_title:'Hubungi Kami',
+    day1:'Isnin', day2:'Selasa', day3:'Rabu ★', day4:'Khamis', day5:'Jumaat', day6:'Sabtu', day7:'Ahad',
+    closed:'Tutup', lbl_address:'Alamat', lbl_phone:'Telefon',
+    wa_btn:'WhatsApp Order', footer_by:'Laman web oleh'
+  },
+  zh: {
+    nav_menu:'菜单', nav_location:'地址', nav_hours:'营业时间', nav_contact:'联系',
+    stamp:'✦ 创立于 2008 · Bukit Mertajam ✦',
+    hero_sub:'老味道，暖心情',
+    hero_desc:'Bukit Mertajam 居民自2008年以来最爱的早餐地。浓郁拉茶、椰酱烤面包和椰浆饭，从不让人失望。',
+    hero_cta1:'查看菜单', hero_cta2:'找到我们',
+    stat1:'年历史', stat2:'天/每周', stat3:'菜单项目', stat4:'早上开门',
+    menu_eyebrow:'— 我们的菜单 —', menu_title:'精选 <em>早餐 & 饮料</em>',
+    tab1:'饮料', tab2:'食物', tab3:'早餐套餐',
+    tag_top:'热销', tag_cold:'冷饮', tag_hot:'热饮', tag_2pcs:'2粒', tag_spicy:'辣 ★', tag_value:'超值',
+    d1_name:'拉茶咖啡', d1_desc:'浓郁咖啡加炼乳，反复拉出细腻奶泡，香浓顺滑。',
+    d2_name:'拉茶', d2_desc:'浓甜红茶加炼乳，多次拉制起泡，经典马来西亚风味。',
+    d3_name:'冰咖啡 / 冰茶', d3_desc:'冰凉版本，最适合槟城炎热的天气，清爽解暑。',
+    d4_name:'美禄拉茶', d4_desc:'浓郁热美禄加炼乳，拉至厚实奶泡，香甜满足。',
+    f1_name:'椰酱烤面包', f1_desc:'酥脆白面包配自制椰酱和薄薄牛油，经典早餐。',
+    f2_name:'半熟蛋', f2_desc:'两粒半熟鸡蛋，淋上酱油和白胡椒粉，槟城经典。',
+    f3_name:'椰浆饭', f3_desc:'香浓椰浆饭配炸江鱼仔、水煮蛋、参巴辣椒和黄瓜。',
+    f4_name:'炒面', f4_desc:'黄面炒蛋、豆腐、虾和特制酱料——辣度可按喜好调整。',
+    s1_name:'早餐套餐 A', s1_desc:'椰酱烤面包 + 2粒半熟蛋 + 任选咖啡/茶。',
+    s2_name:'早餐套餐 B', s2_desc:'椰浆饭 + 任选拉茶/咖啡，吃饱撑到中午。',
+    hours_title:'营业时间', contact_title:'联系我们',
+    day1:'星期一', day2:'星期二', day3:'星期三 ★', day4:'星期四', day5:'星期五', day6:'星期六', day7:'星期日',
+    closed:'休息', lbl_address:'地址', lbl_phone:'电话',
+    wa_btn:'WhatsApp 订餐', footer_by:'网站由'
+  },
+  en: {
+    nav_menu:'Menu', nav_location:'Location', nav_hours:'Hours', nav_contact:'Contact',
+    stamp:'✦ Est. 2008 · Bukit Mertajam ✦',
+    hero_sub:'Old Flavours, Warm Hearts',
+    hero_desc:'Bukit Mertajam\'s favourite breakfast spot since 2008. Rich pulled coffee, kaya toast, and nasi lemak that never disappoints.',
+    hero_cta1:'View Menu', hero_cta2:'Find Us',
+    stat1:'Years Serving', stat2:'Days a Week', stat3:'Menu Items', stat4:'Opens at',
+    menu_eyebrow:'— Our Menu —', menu_title:'Our <em>Food & Drinks</em>',
+    tab1:'Drinks', tab2:'Food', tab3:'Breakfast Sets',
+    tag_top:'Best Seller', tag_cold:'Cold', tag_hot:'Hot', tag_2pcs:'2 pcs', tag_spicy:'Spicy ★', tag_value:'Value',
+    d1_name:'Kopi Tarik', d1_desc:'Strong coffee with sweetened condensed milk, pulled to perfection with a smooth frothy top.',
+    d2_name:'Teh Tarik', d2_desc:'Rich sweet tea with condensed milk, pulled repeatedly for a thick, frothy finish.',
+    d3_name:'Iced Coffee / Tea', d3_desc:'Chilled version of our classic — perfect for Penang\'s warm weather all day long.',
+    d4_name:'Milo Tarik', d4_desc:'Hot thick Milo with condensed milk, pulled until beautifully frothy and rich.',
+    f1_name:'Kaya Toast', f1_desc:'Crispy white toast with homemade kaya jam and a thin layer of butter. Breakfast classic.',
+    f2_name:'Half-Boiled Eggs', f2_desc:'Two kampung eggs, half-boiled, drizzled with soy sauce and white pepper. Penang staple.',
+    f3_name:'Nasi Lemak', f3_desc:'Fragrant coconut rice with sambal, hard-boiled egg, crispy anchovies, and fresh cucumber.',
+    f4_name:'Mee Goreng', f4_desc:'Fried yellow noodles with egg, tofu, prawns and special sauce — spice level to your liking.',
+    s1_name:'Breakfast Set A', s1_desc:'Kaya toast + 2 half-boiled eggs + choice of coffee or tea.',
+    s2_name:'Breakfast Set B', s2_desc:'Nasi lemak + choice of pulled coffee or tea. Stays full till lunch.',
+    hours_title:'Opening Hours', contact_title:'Contact Us',
+    day1:'Monday', day2:'Tuesday', day3:'Wednesday ★', day4:'Thursday', day5:'Friday', day6:'Saturday', day7:'Sunday',
+    closed:'Closed', lbl_address:'Address', lbl_phone:'Phone',
+    wa_btn:'WhatsApp Order', footer_by:'Website by'
+  }
+};
+
+let currentLang = 'ms';
+
+function setLang(lang, btn) {
+  currentLang = lang;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.documentElement.lang = lang;
+  const t = i18n[lang];
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (t[key] !== undefined) el.innerHTML = t[key];
+  });
+}
+
+// Mobile nav
+const toggle = document.getElementById('navToggle');
+const navLinks = document.getElementById('navLinks');
+toggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+// Menu tabs
+function switchTab(id, btn) {
+  document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
